@@ -347,7 +347,7 @@ button{font:inherit;color:inherit}
   <div class="ledger">
     <div><b>1st place</b><span>DevOpsDays Cairo 2026 hackathon, with Incident Commander</span></div>
     <div><b>EJADA</b><span>Observability internship: tracing, log analytics, alerting</span></div>
-    <div><b>16 projects</b><span>From network security labs to AI agents, and still building</span></div>
+    <div><b>15 projects</b><span>From network security labs to AI agents, and still building</span></div>
     <div><b>3 client systems</b><span>Software for real businesses in Egypt</span></div>
   </div>
 </div>
@@ -356,7 +356,7 @@ button{font:inherit;color:inherit}
   <div class="wrap sec" style="padding-bottom:40px">
     <div class="sec-head">
       <h2 id="idxH">Everything I've <em>built</em></h2>
-      <p>Sixteen projects, grouped by what they do. The four dark cards are full case studies, with the system behind each one.</p>
+      <p>Fifteen projects, most important first. The four dark cards are full case studies, with the system behind each one.</p>
     </div>
     <div class="wall-bar">
       <p class="hint">Drag the wall, or use the arrows. Click any card for the full story.</p>
@@ -491,11 +491,11 @@ const CAT={
   client:{n:'Client product',c:'#b07a1f'},hw:{n:'Hardware',c:'#1f8a76'},xp:{n:'Experience',c:'#5e4d57'},soft:{n:'Software',c:'#5e6a85'}
 };
 const STAGES=[
-  {k:'cs',n:'Case studies',s:'My strongest systems, end to end',ids:[9,3,4,13]},
-  {k:'cl',n:'Client products',s:'Software for real businesses',ids:[5,14,11,15]},
+  {k:'cs',n:'Case studies',s:'My strongest systems, end to end',ids:[9,4,3,13]},
   {k:'ai',n:'AI and research',s:'Agents, red teaming, evaluation',ids:[10,7,12]},
+  {k:'cl',n:'Client products',s:'Software for real businesses',ids:[5,14,11,15]},
   {k:'se',n:'Security',s:'Networks and secure software',ids:[0,6]},
-  {k:'fo',n:'Foundations and experience',s:'Industry, hardware, first builds',ids:[8,1,2]}
+  {k:'fo',n:'More builds',s:'Hardware and computer science foundations',ids:[1,2]}
 ];
 const P=[
  {st:'f',cat:'sec',t:'FortiManager fleet lab',line:'One FortiManager running three FortiGates from a single place.',big:'3',bl:'firewalls managed centrally',
@@ -523,7 +523,7 @@ const P=[
   prob:'An app that works on one machine has to survive load, rollouts and a dead database.',
   did:'Ran the app on Kubernetes with Helm and autoscaling, added Prometheus and Grafana alerting, load-tested it, and hardened the image after a Trivy scan.',
   res:[['499,876','requests, 0 failed'],['82 ms','p95 latency'],['2 → 6','pods by autoscaling'],['~3 min','to alert on a dead database']],
-  stack:['Kubernetes','Helm','HPA','Prometheus','Grafana','Trivy'],next:'Moving it to AWS EKS with Terraform: in progress.',
+  stack:['Kubernetes','Helm','HPA','Prometheus','Grafana','Trivy'],next:'Ongoing: moving it to AWS EKS with Terraform.',
   link:'https://github.com/nourseen6/k8s-aws-platform'},
  {st:'d',cat:'client',t:'PetroTrans system',line:'Arabic-first desktop system that runs a lubricants distributor, fully offline.',big:'Offline',bl:'built for a real distributor',
   prob:'A distributor tracked stock and customer credit by hand, and the balances never matched.',
@@ -572,9 +572,9 @@ const P=[
   prob:'A growing distributor needs stock, accounts and operations in one trusted place.',
   did:'Writing the requirements now. The core reuses the ledger design from PetroTrans, and go-live starts from opening balances.',
   res:[],stack:['C# / .NET','Ledger design']},
- {st:'n',cat:'client',t:'Khatwa',wip:1,line:'A weekly study plan for parents, delivered on WhatsApp.',big:'Pilot',bl:'after January exams',
+ {st:'n',cat:'client',t:'Khatwa',wip:1,line:'A weekly study plan for parents, delivered on WhatsApp.',big:'Ongoing',bl:'pilot with real families',
   prob:'Parents want to help their children study but don\u2019t know what to do each week.',
-  did:'Idea stage. A pilot with real families starts after the January finals.',
+  did:'Early stage: shaping the weekly plan and the WhatsApp flow, to be tested in a pilot with real families.',
   res:[],stack:['WhatsApp']}
 ];
 
@@ -658,13 +658,13 @@ const CASES=[
   out:[['1.67 GB → 222 MB','Docker image size'],['6','CRITICAL CVEs blocked'],['1','planted secret caught']],cap:'Pipeline · fails closed'},
  {i:4,dg:'k8s',tag:'Platform engineering',h:'Kubernetes platform',k:'An application that survives heavy load, rolling updates and a dead database, with alerts that fire before users notice.',
   ch:'An app that works on one machine has to survive load, rollouts and a failed database.',
-  ap:'Helm charts and horizontal autoscaling, Prometheus and Alertmanager for alerting, Grafana dashboards, a load test, and an image hardened after a Trivy scan. Moving it to AWS EKS with Terraform is in progress.',
+  ap:'Helm charts and horizontal autoscaling, Prometheus and Alertmanager for alerting, Grafana dashboards, a load test, and an image hardened after a Trivy scan. Ongoing: moving it to AWS EKS with Terraform.',
   im:'Under a sustained load test, not a single request failed, and the cluster scaled itself out.',
   out:[['499,876','requests, 0 failed'],['82 ms','p95 latency'],['2 → 6','pods, scaled automatically']],cap:'Cluster · observed end to end'},
  {i:13,dg:'icsvp',tag:'Connected vehicles · Graduation project',h:'ICSVP',k:'Cars that warn each other about road hazards, and know which warnings to trust.',
   ch:'A hazard warning from one car is useless if other cars can\u2019t tell whether it\u2019s true.',
   ap:'A YOLO11n detector trained on Egyptian road footage, ESP32-S3 firmware that signs each report, a FastAPI backend on AWS Lambda, and a trust and consensus engine that weighs every car\u2019s reputation.',
-  im:'The trust layer removed almost all false speed-bump alerts in testing. Work in progress with my graduation team.',
+  im:'The trust layer removed almost all false speed-bump alerts in testing. Ongoing with my graduation team.',
   out:[['0.846','mAP50 on Egyptian footage'],['>95%','fewer false speed-bump flags'],['52','tests on the trust engine']],cap:'Vehicle to cloud · signed reports'}
 ];
 const FEAT={};CASES.forEach((c,n)=>FEAT[c.i]=c);
@@ -742,7 +742,7 @@ const cardHTML=(p,i)=>{const c=CAT[p.cat],fe=FEAT[i];
   <div class="cb"><span class="meta"><i style="background:${c.c}"></i>${esc(fe.tag)}</span><h3>${esc(p.t)}</h3><p>${esc(p.line)}</p>
   <span class="res1">${esc(fe.out[0][0]+' '+fe.out[0][1])}</span><span class="more">Open the case study →</span></div></button>`;
   return `<button class="card${p.img?' has-img':''}" type="button" data-i="${i}" aria-label="${esc(p.t)}. ${esc(p.line)}">
-  ${p.wip?'<span class="wip">In progress</span>':''}${p.img?`<img src="${p.img}" alt="" loading="lazy">`:''}
+  ${p.wip?'<span class="wip">Ongoing</span>':''}${p.img?`<img src="${p.img}" alt="" loading="lazy">`:''}
   <div class="cb"><span class="meta"><i style="background:${c.c}"></i>${c.n}</span><h3>${esc(p.t)}</h3><p>${esc(p.line)}</p>
   <span class="res1">${esc(firstRes(p))}</span><span class="more">Click for more details →</span></div></button>`};
 let html='';const SEAMS=40;for(let g=0;g<SEAMS;g++)html+=`<div class="cell seam"></div>`;
@@ -843,7 +843,7 @@ addEventListener('keydown',e=>{
 const sheet=$('#sheet'),veil=$('#veil');let cur=-1,fromEl=null;
 function fill(i){
   const p=P[i],c=CAT[p.cat],s=STAGES.find(x=>x.k===p.st),fe=FEAT[i];
-  $('#shTag').innerHTML=`<i style="background:${c.c}"></i>${fe?'Case study · '+esc(fe.tag):c.n+' · '+esc(s.n)}${p.wip?' · In progress':''}`;
+  $('#shTag').innerHTML=`<i style="background:${c.c}"></i>${fe?'Case study · '+esc(fe.tag):c.n+' · '+esc(s.n)}${p.wip?' · Ongoing':''}`;
   $('#shTitle').textContent=p.t;$('#shLine').textContent=fe?fe.k:p.line;
   const res=p.res.length?`<div class="res">${p.res.map(r=>`<div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>`:'';
   const tail=(p.next?`<h4>What's next</h4><p>${esc(p.next)}</p>`:'')+
@@ -920,7 +920,7 @@ let lastSec='';
 const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id||'top';if(id!==lastSec){lastSec=id;say(SECT[id]||SECT.top)}}}),{threshold:.35});
 ['work','approach','about','contact'].forEach(id=>sio.observe(document.getElementById(id)));
 setTimeout(()=>say(SECT.top),1200);
-const IDLE=['16 projects so far, and I\u2019m still building.','The dark cards are full case studies. Open one!','Every number on this page comes from a real test.'];let ii=0;
+const IDLE=['15 projects so far, and I\u2019m still building.','The dark cards are full case studies. Open one!','Every number on this page comes from a real test.'];let ii=0;
 setInterval(()=>{if(!bub.classList.contains('on'))say(IDLE[ii++%IDLE.length])},14000);
 function hi(){kid.classList.remove('hi');void kid.getBoundingClientRect();kid.classList.add('hi');clearTimeout(hi.t);hi.t=setTimeout(()=>kid.classList.remove('hi'),2200);hush=false;say('Hi! Nice to meet you.',3500)}
 kid.addEventListener('click',hi);kid.addEventListener('pointerenter',()=>{if(!kid.classList.contains('hi'))hi()});
